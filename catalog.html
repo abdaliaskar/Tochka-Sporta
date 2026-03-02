@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Каталог | Точка Спорта</title>
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f0f4f8;
+    text-align:center;
+}
+h1{margin-top:30px; color:#00c3ff;}
+h2{margin-top:40px; color:#0099cc;}
+.section{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+.card{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    width:260px;
+    position:relative;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.card:hover{
+    transform:scale(1.07);
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+.image-container{
+    position:relative;
+    height:200px;
+}
+.image-container img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:0.5s;
+}
+.arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    padding:8px;
+    cursor:pointer;
+    font-size:18px;
+    border-radius:50%;
+    display:none;
+}
+.card:hover .arrow{
+    display:block;
+}
+.left{left:5px;}
+.right{right:5px;}
+button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:#00c3ff;
+    color:black;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0099cc;
+}
+
+/* popup */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    display:none;
+    z-index:999;
+}
+.price-box{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:black;
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    font-size:22px;
+    display:none;
+    z-index:1000;
+}
+
+/* QR */
+.qr-container{
+    margin-top:20px;
+}
+.qr-container img{
+    width:200px;
+    height:200px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<h1>Каталог</h1>
+
+<h2>Велосипеды</h2>
+<div class="section">
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/vel1.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(2000,'Велосипед 1')">Выбрать</button>
+</div>
+
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/vel2.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(1500,'Велосипед 2')">Выбрать</button>
+</div>
+
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/vel3.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(1000,'Велосипед 3')">Выбрать</button>
+</div>
+</div>
+
+<h2>Лыжи</h2>
+<div class="section">
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/lyz1.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(6000,'Лыжи 1')">Выбрать</button>
+</div>
+
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/lyz3.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(3000,'Лыжи 3')">Выбрать</button>
+</div>
+
+<div class="card">
+<div class="image-container">
+<span class="arrow left" onclick="changeImage(this,-1)">◀</span>
+<img src="vel1.JPG ≠ vel1.jpg/lyz2.jpg">
+<span class="arrow right" onclick="changeImage(this,1)">▶</span>
+</div>
+<button onclick="selectItem(2000,'Лыжи 2')">Выбрать</button>
+</div>
+</div>
+
+<!-- popup брони -->
+<div class="popup" id="popup">
+<h3 id="itemName">Вы выбрали:</h3>
+<input type="number" id="hours" placeholder="Введите количество часов">
+<br><br>
+<button onclick="calculate()">Оплатить / Забронировать</button>
+
+<!-- QR код -->
+<div class="qr-container">
+    <h4>Сканируйте QR для оплаты</h4>
+    <img src="vel1.JPG ≠ vel1.jpg/qr.jpg" alt="QR код">
+</div>
+</div>
+
+<div class="price-box" id="priceBox"></div>
+
+<script>
+let currentPrice=0;
+let currentItem='';
+
+function selectItem(price,item){
+    currentPrice=price;
+    currentItem=item;
+    document.getElementById("itemName").innerText="Вы выбрали: "+item+" ("+price+" ₸/час)";
+    document.getElementById("popup").style.display="block";
+}
+
+function calculate(){
+    let hours=document.getElementById("hours").value;
+    if(hours<=0){alert("Введите количество часов!"); return;}
+    let total=currentPrice*hours;
+
+    document.getElementById("popup").style.display="none";
+
+    let box=document.getElementById("priceBox");
+    box.innerHTML="Бронь оформлена!<br>"+currentItem+" на "+hours+" часов<br>Итоговая цена: "+total+" ₸";
+    box.style.display="block";
+
+    setTimeout(()=>{
+        box.style.display="none";
+    },4000);
+}
+
+function changeImage(el,dir){
+    let img=el.parentElement.querySelector("img");
+    let src=img.src;
+    img.style.opacity=0;
+    setTimeout(()=>{
+        if(src.includes("vel")){
+            let num=parseInt(src.match(/vel(\d)/)[1]);
+            num+=dir;
+            if(num<1)num=3;
+            if(num>3)num=1;
+            img.src="vel"+num+".jpg";
+        }
+        if(src.includes("lyz")){
+            let num=parseInt(src.match(/lyz(\d)/)[1]);
+            num+=dir;
+            if(num<1)num=3;
+            if(num>3)num=1;
+            img.src="lyz"+num+".jpg";
+        }
+        img.style.opacity=1;
+    },300);
+}
+</script>
+
+</body>
+</html>
